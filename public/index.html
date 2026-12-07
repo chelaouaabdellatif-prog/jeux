@@ -3,76 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>X et O en ligne</title>
-  <meta name="description" content="Joue au morpion (X et O) en ligne avec un ami : crée une partie et envoie-lui le lien.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭕</text></svg>">
+  <title>Jeux à deux</title>
+  <meta name="description" content="Neuf jeux en ligne à deux. Choisis ton jeu et invite un ami.">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="app">
-    <header class="top">
-      <h1><span class="x">X</span> <span class="amp">et</span> <span class="o">O</span></h1>
-      <p class="tagline">Le morpion en ligne entre amis</p>
-    </header>
+  <header class="top">
+    <div class="top-inner">
+      <a href="/" class="brand"><span class="brand-icon" aria-hidden="true">✦</span> Jeux à deux</a>
+      <p class="top-note">Multijoueur en ligne</p>
+    </div>
+  </header>
 
-    <!-- Accueil -->
-    <section id="home" class="card" hidden>
-      <label class="field">
-        <span>Ton prénom</span>
-        <input id="name" maxlength="20" autocomplete="nickname" placeholder="Ex. Zak">
-      </label>
-      <button id="create" class="btn primary">Créer une partie</button>
-      <div class="divider"><span>ou</span></div>
-      <form id="join-form" class="join">
-        <input id="code" maxlength="12" placeholder="Code de la partie" autocapitalize="characters" spellcheck="false">
-        <button class="btn">Rejoindre</button>
-      </form>
+  <main class="app">
+    <section id="home" hidden>
+      <div class="page-heading">
+        <h1>À quoi on joue ?</h1>
+        <p>Choisis un jeu et invite un ami avec un lien ou un code.</p>
+      </div>
+      <div class="home-layout">
+        <div id="catalog" class="catalog" role="group" aria-label="Choisir un jeu"></div>
+        <section class="card lobby" aria-labelledby="lobby-title">
+          <h2 id="lobby-title">Salon de jeu</h2>
+          <label class="field">
+            <span>Ton prénom</span>
+            <input id="name" maxlength="20" autocomplete="nickname" placeholder="Ex. Zak">
+          </label>
+          <button id="create" class="btn primary" type="button">Créer une partie</button>
+          <div class="divider"><span>ou</span></div>
+          <form id="join-form" class="join">
+            <label class="field">
+              <span>Code d’un ami</span>
+              <input id="code" maxlength="12" placeholder="Ex. K8D4PX" autocapitalize="characters" spellcheck="false" required>
+            </label>
+            <button class="btn" type="submit">Rejoindre</button>
+          </form>
+        </section>
+      </div>
     </section>
 
-    <!-- Partie -->
     <section id="game" hidden>
-      <div class="invite card" id="invite">
-        <p class="invite-title">Invite un ami avec ce lien</p>
-        <div class="invite-row">
-          <input id="link" readonly>
-          <button id="copy" class="btn small">Copier</button>
-        </div>
-        <div class="invite-actions">
-          <button id="share" class="btn small" hidden>Partager…</button>
-          <a id="whatsapp" class="btn small" target="_blank" rel="noopener">WhatsApp</a>
-          <span class="code-label">Code : <strong id="room-code"></strong></span>
-        </div>
+      <div class="page-heading game-heading">
+        <a href="/" class="back">← Tous les jeux</a>
+        <h1 id="game-title">Partie en ligne</h1>
       </div>
-
-      <div class="players">
-        <div class="player" id="pX">
-          <span class="mark x">X</span>
-          <span class="pname">—</span>
-          <span class="dot"></span>
-          <span class="score">0</span>
-        </div>
-        <div class="draws">Nuls <strong id="draws">0</strong></div>
-        <div class="player" id="pO">
-          <span class="mark o">O</span>
-          <span class="pname">—</span>
-          <span class="dot"></span>
-          <span class="score">0</span>
-        </div>
+      <div class="game-layout">
+        <section class="card play" aria-label="Partie">
+          <div class="players">
+            <div class="player" id="pX">
+              <span class="mark x" aria-hidden="true">X</span>
+              <span class="pname">En attente…</span>
+              <span class="dot" role="img" aria-label="Hors ligne"></span>
+              <span class="score"><span class="score-value">0</span> <span class="score-label">victoire</span></span>
+              <span class="points" hidden></span>
+            </div>
+            <div class="draws">Nuls <strong id="draws">0</strong></div>
+            <div class="player" id="pO">
+              <span class="mark o" aria-hidden="true">O</span>
+              <span class="pname">En attente…</span>
+              <span class="dot" role="img" aria-label="Hors ligne"></span>
+              <span class="score"><span class="score-value">0</span> <span class="score-label">victoire</span></span>
+              <span class="points" hidden></span>
+            </div>
+          </div>
+          <p id="status" class="status" aria-live="polite">Connexion…</p>
+          <div id="board" class="board" role="group" aria-label="Plateau de jeu"></div>
+          <div class="actions">
+            <button id="rematch" class="btn primary" type="button" hidden>Rejouer</button>
+            <p id="spectators" class="muted" hidden></p>
+          </div>
+        </section>
+        <aside class="room-sidebar">
+          <section class="card invite" id="invite">
+            <h2>Inviter un ami</h2>
+            <div class="invite-row">
+              <input id="link" aria-label="Lien d’invitation" readonly>
+              <button id="copy" class="btn small" type="button">Copier</button>
+            </div>
+            <div class="invite-actions">
+              <button id="share" class="btn small" type="button" hidden>Partager</button>
+              <a id="whatsapp" class="btn small" target="_blank" rel="noopener">WhatsApp</a>
+              <span class="code-label">Code <strong id="room-code"></strong></span>
+            </div>
+          </section>
+          <details class="card rules" open>
+            <summary>Règles du jeu</summary>
+            <p id="rules"></p>
+          </details>
+        </aside>
       </div>
-
-      <p id="status" class="status" aria-live="polite">Connexion…</p>
-
-      <div id="board" class="board" role="grid" aria-label="Plateau de jeu"></div>
-
-      <div class="actions">
-        <button id="rematch" class="btn primary" hidden>Rejouer</button>
-        <a href="/" class="btn ghost">Nouvelle partie</a>
-      </div>
-      <p id="spectators" class="muted"></p>
     </section>
   </main>
 
   <div id="toast" class="toast" role="status"></div>
-  <script src="/app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>
