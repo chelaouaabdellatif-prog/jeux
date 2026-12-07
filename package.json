@@ -5,6 +5,7 @@
   "description": "Jeu X et O (morpion) en ligne à deux, avec lien d'invitation. Cloudflare Workers + Durable Objects.",
   "scripts": {
     "dev": "wrangler dev",
+    "build": "wrangler deploy --dry-run",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
